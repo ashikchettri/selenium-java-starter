@@ -1,0 +1,117 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.api.framework'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // REST Assured for API testing
+    implementation 'io.rest-assured:rest-assured:5.4.0'
+    implementation 'io.rest-assured:json-path:5.4.0'
+    implementation 'io.rest-assured:json-schema-validator:5.4.0'
+
+    // Selenium for UI testing
+    implementation 'org.seleniumhq.selenium:selenium-java:4.16.1'
+
+    // WebDriverManager for automatic driver management
+    implementation 'io.github.bonigarcia:webdrivermanager:5.6.3'
+
+    // Jackson for JSON processing
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
+
+    // Logging
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+    implementation 'org.slf4j:slf4j-api:2.0.11'
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.9.0'
+
+    // Assertions
+    testImplementation 'org.assertj:assertj-core:3.25.1'
+
+    // Lombok for cleaner code
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    testCompileOnly 'org.projectlombok:lombok:1.18.30'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.30'
+}
+
+// Default test task - runs all tests
+test {
+    useTestNG() {
+        suites 'src/test/resources/testng.xml'
+    }
+    systemProperty 'env', project.findProperty('env') ?: 'dev'
+    systemProperty 'browser', project.findProperty('browser') ?: 'chrome'
+    systemProperty 'headless', project.findProperty('headless') ?: 'false'
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+        exceptionFormat = 'full'
+    }
+}
+
+// Run only API tests
+tasks.register('testApi', Test) {
+    useTestNG() {
+        suites 'src/test/resources/testng-api.xml'
+    }
+    systemProperty 'env', project.findProperty('env') ?: 'dev'
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
+
+// Run only UI tests
+tasks.register('testUi', Test) {
+    useTestNG() {
+        suites 'src/test/resources/testng-ui.xml'
+    }
+    systemProperty 'env', project.findProperty('env') ?: 'dev'
+    systemProperty 'browser', project.findProperty('browser') ?: 'chrome'
+    systemProperty 'headless', project.findProperty('headless') ?: 'false'
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
+
+// Environment-specific tasks (all tests)
+tasks.register('testDev', Test) {
+    useTestNG() {
+        suites 'src/test/resources/testng.xml'
+    }
+    systemProperty 'env', 'dev'
+    systemProperty 'browser', project.findProperty('browser') ?: 'chrome'
+    systemProperty 'headless', project.findProperty('headless') ?: 'false'
+}
+
+tasks.register('testStaging', Test) {
+    useTestNG() {
+        suites 'src/test/resources/testng.xml'
+    }
+    systemProperty 'env', 'staging'
+    systemProperty 'browser', project.findProperty('browser') ?: 'chrome'
+    systemProperty 'headless', project.findProperty('headless') ?: 'false'
+}
+
+tasks.register('testProd', Test) {
+    useTestNG() {
+        suites 'src/test/resources/testng.xml'
+    }
+    systemProperty 'env', 'prod'
+    systemProperty 'browser', project.findProperty('browser') ?: 'chrome'
+    systemProperty 'headless', project.findProperty('headless') ?: 'false'
+}

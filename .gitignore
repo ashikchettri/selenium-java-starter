@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# Logs
+logs/
+*.log
+
+# Test outputs
+test-output/
+target/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment specific
+*.local.properties

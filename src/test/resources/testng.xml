@@ -1,0 +1,34 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="All Tests Suite" parallel="classes" thread-count="2">
+
+    <listeners>
+        <listener class-name="org.testng.reporters.EmailableReporter"/>
+    </listeners>
+
+    <!-- API Tests -->
+    <test name="User API Tests">
+        <classes>
+            <class name="com.api.tests.users.UserApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Post API Tests">
+        <classes>
+            <class name="com.api.tests.posts.PostApiTest"/>
+        </classes>
+    </test>
+
+    <!-- UI Tests -->
+    <test name="Home Page Tests">
+        <classes>
+            <class name="com.ui.tests.home.HomePageTest"/>
+        </classes>
+    </test>
+
+    <test name="Login Tests">
+        <classes>
+            <class name="com.ui.tests.login.LoginTest"/>
+        </classes>
+    </test>
+
+</suite>
